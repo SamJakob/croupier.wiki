@@ -21,7 +21,7 @@ If you do not explicitly call [`.connect`](https://pub.dev/documentation/croupie
 Additionally, if you use [`.send`](https://pub.dev/documentation/croupier/latest/croupier/SocketClusterClient/send.html) the data is directly passed to the socket stream so you'll need to make sure the socket has properly connected before you call it.
 
 ## Detecting connection loss
-When the socket is disconnected from the server either by the server or by the client, the `DISCONNECT` event is triggered (by the underlying `dart:io` WebSocket). You can subscribe to [`SCEvent.DISCONNECT`](https://pub.dev/documentation/croupier/latest/croupier/SCEvent-class.html) with the [`.on`](https://pub.dev/documentation/croupier/latest/croupier/SocketClusterClient/on.html) method like so:
+When the socket is disconnected from the server either by the server or by the client, the [`SCEvent.DISCONNECT`](https://pub.dev/documentation/croupier/latest/croupier/SCEvent-class.html) event is triggered (by the underlying `dart:io` WebSocket). You can subscribe to [`SCEvent.DISCONNECT`](https://pub.dev/documentation/croupier/latest/croupier/SCEvent-class.html) with the [`.on`](https://pub.dev/documentation/croupier/latest/croupier/SocketClusterClient/on.html) method like so:
 ```dart
 socket.on(SCEvent.DISCONNECT, () {
   print("Disconnected from server!");
